@@ -12,7 +12,7 @@ export function Sidebar({ active }) {
       <div className="flex flex-col items-center text-center">
         <div className="mx-auto flex h-[144px] w-[144px] items-center justify-center rounded-full bg-background p-[3px] ring-1 ring-accent/80 shadow-[0_0_0_6px_rgba(0,0,0,0.35)]">
           <img
-            src="/images/sabbir-profile.png"
+            src="/sabbir-profile.png"
             alt="Portrait of Md Sabbir Ahmed"
             width={144}
             height={144}

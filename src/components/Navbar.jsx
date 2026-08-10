@@ -17,7 +17,7 @@ export function Navbar({ active }) {
       <div className="flex items-center justify-between px-4 py-3">
         <a href="#home" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <img
-            src="/images/sabbir-profile.png"
+            src="/sabbir-profile.png"
             alt="Portrait of Md Sabbir Ahmed"
             width={40}
             height={40}
