@@ -1,0 +1,165 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --shadow-panel: 0 20px 50px -25px rgb(0 0 0 / 0.9);
+  --shadow-accent: 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.16 0.012 250);
+  --foreground: oklch(0.985 0.002 250);
+  --surface: oklch(0.2 0.014 250);
+  --surface-2: oklch(0.24 0.016 250);
+  --card: oklch(0.205 0.014 250);
+  --card-foreground: oklch(0.97 0.002 250);
+  --primary: oklch(0.8 0.13 210);
+  --primary-foreground: oklch(0.17 0.02 240);
+  --secondary: oklch(0.26 0.016 250);
+  --secondary-foreground: oklch(0.95 0.002 250);
+  --muted: oklch(0.26 0.014 250);
+  --muted-foreground: oklch(0.72 0.012 250);
+  --subtle: oklch(0.6 0.012 250);
+  --accent: oklch(0.8 0.13 210);
+  --accent-foreground: oklch(0.17 0.02 240);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.98 0.002 250);
+  --border: oklch(0.3 0.015 250);
+  --input: oklch(0.3 0.015 250);
+  --ring: oklch(0.8 0.13 210);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility section-shell {
+  padding-block: 5rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-block: 7rem;
+    padding-inline: 3rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@utility panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    background-color 0.3s ease;
+  &:hover {
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    transform: translateY(-4px);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+
+@utility caret-blink {
+  animation: caret-blink 1s step-end infinite;
+}
+
+@utility scroll-bounce {
+  animation: scroll-bounce 2s ease-in-out infinite;
+}
